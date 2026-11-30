@@ -15,6 +15,10 @@ Projeto Integrador desenvolvido para a disciplina **Programação Web I**, do cu
 
 As quatro ferramentas funcionam pelos formulários da página. Os resultados e mensagens de validação aparecem diretamente na interface.
 
+## Esboço da interface
+
+[Ver o esboço digital das quatro ferramentas](esboco-layout.svg).
+
 ## Tecnologias
 
 - HTML5

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1460" viewBox="0 0 1200 1460" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Esboço digital da interface da Central de Utilidades</title>
+  <desc id="descricao">Wireframe com campos de entrada e áreas de resultado para as calculadoras de desconto, parcelas, investimentos e divisor de despesas.</desc>
+  <defs>
+    <style>
+      .fundo { fill: #f5f3ee; }
+      .painel { fill: #fff; stroke: #c9c4b8; stroke-width: 2; }
+      .caixa { fill: #faf9f6; stroke: #9d988d; stroke-width: 1.5; }
+      .campo { fill: #fff; stroke: #b7b2a8; stroke-width: 1.5; }
+      .acao { fill: #e9e1ce; stroke: #8e7544; stroke-width: 1.5; }
+      .linha { stroke: #d7d3ca; stroke-width: 1.5; }
+      .titulo { font: 700 38px Arial, sans-serif; fill: #262522; }
+      .subtitulo { font: 16px Arial, sans-serif; fill: #656159; }
+      .nome-ferramenta { font: 700 23px Arial, sans-serif; fill: #262522; }
+      .numero { font: 700 15px Arial, sans-serif; fill: #796335; }
+      .secao { font: 700 14px Arial, sans-serif; fill: #49463f; }
+      .rotulo { font: 13px Arial, sans-serif; fill: #5a574f; }
+      .texto-campo { font: 13px Arial, sans-serif; fill: #8b877e; }
+      .texto-acao { font: 700 13px Arial, sans-serif; fill: #51462e; }
+      .resultado { font: 14px Arial, sans-serif; fill: #36342f; }
+      .nota { font: 13px Arial, sans-serif; fill: #77736b; }
+    </style>
+  </defs>
+  <rect class="fundo" width="1200" height="1460"/>
+
+  <g aria-label="Cabeçalho do esboço">
+    <text class="titulo" x="54" y="72">Central de Utilidades</text>
+    <text class="subtitulo" x="56" y="105">Esboço digital da interface • campos de entrada e organização dos resultados</text>
+    <rect class="caixa" x="54" y="132" width="1092" height="48" rx="10"/>
+    <text class="resultado" x="77" y="162">Início</text>
+    <text class="resultado" x="171" y="162">Ferramentas</text>
+    <text class="resultado" x="304" y="162">Sobre</text>
+  </g>
+
+  <g aria-label="Calculadora de descontos">
+    <rect class="painel" x="54" y="210" width="530" height="550" rx="14"/>
+    <text class="numero" x="80" y="249">FERRAMENTA 01</text>
+    <text class="nome-ferramenta" x="80" y="283">Calculadora de descontos</text>
+    <line class="linha" x1="80" y1="303" x2="558" y2="303"/>
+    <rect class="caixa" x="80" y="326" width="218" height="365" rx="10"/>
+    <text class="secao" x="98" y="354">Dados da compra</text>
+    <text class="rotulo" x="98" y="390">Preço original (R$)</text>
+    <rect class="campo" x="98" y="401" width="182" height="40" rx="6"/>
+    <text class="texto-campo" x="110" y="427">Ex.: 150,00</text>
+    <text class="rotulo" x="98" y="470">Desconto (%)</text>
+    <rect class="campo" x="98" y="481" width="182" height="40" rx="6"/>
+    <text class="texto-campo" x="110" y="507">Ex.: 15</text>
+    <rect class="acao" x="98" y="548" width="182" height="44" rx="7"/>
+    <text class="texto-acao" x="139" y="576">Calcular desconto</text>
+    <rect class="caixa" x="318" y="326" width="240" height="365" rx="10"/>
+    <text class="secao" x="338" y="354">Resultado</text>
+    <line class="linha" x1="338" y1="369" x2="538" y2="369"/>
+    <text class="resultado" x="338" y="405">Preço original</text>
+    <text class="texto-campo" x="338" y="428">R$ 150,00</text>
+    <text class="resultado" x="338" y="468">Economia</text>
+    <text class="texto-campo" x="338" y="491">R$ 22,50</text>
+    <text class="resultado" x="338" y="531">Preço final</text>
+    <text class="texto-campo" x="338" y="554">R$ 127,50</text>
+  </g>
+
+  <g aria-label="Calculadora de parcelas">
+    <rect class="painel" x="616" y="210" width="530" height="550" rx="14"/>
+    <text class="numero" x="642" y="249">FERRAMENTA 02</text>
+    <text class="nome-ferramenta" x="642" y="283">Calculadora de parcelas</text>
+    <line class="linha" x1="642" y1="303" x2="1120" y2="303"/>
+    <rect class="caixa" x="642" y="326" width="218" height="365" rx="10"/>
+    <text class="secao" x="660" y="354">Dados da compra</text>
+    <text class="rotulo" x="660" y="390">Valor total (R$)</text>
+    <rect class="campo" x="660" y="401" width="182" height="40" rx="6"/>
+    <text class="texto-campo" x="672" y="427">Ex.: 800,00</text>
+    <text class="rotulo" x="660" y="470">Número de parcelas</text>
+    <rect class="campo" x="660" y="481" width="182" height="40" rx="6"/>
+    <text class="texto-campo" x="672" y="507">Ex.: 4</text>
+    <rect class="acao" x="660" y="548" width="182" height="44" rx="7"/>
+    <text class="texto-acao" x="704" y="576">Calcular parcelas</text>
+    <rect class="caixa" x="880" y="326" width="240" height="365" rx="10"/>
+    <text class="secao" x="900" y="354">Resultado</text>
+    <line class="linha" x1="900" y1="369" x2="1100" y2="369"/>
+    <text class="resultado" x="900" y="405">Valor total</text>
+    <text class="texto-campo" x="900" y="428">R$ 800,00</text>
+    <text class="resultado" x="900" y="468">Parcelamento sem juros</text>
+    <text class="texto-campo" x="900" y="491">4 × R$ 200,00</text>
+  </g>
+
+  <g aria-label="Simulador de investimentos">
+    <rect class="painel" x="54" y="790" width="530" height="550" rx="14"/>
+    <text class="numero" x="80" y="829">FERRAMENTA 03</text>
+    <text class="nome-ferramenta" x="80" y="863">Simulador de investimentos</text>
+    <line class="linha" x1="80" y1="883" x2="558" y2="883"/>
+    <rect class="caixa" x="80" y="906" width="218" height="365" rx="10"/>
+    <text class="secao" x="98" y="934">Parâmetros</text>
+    <text class="rotulo" x="98" y="969">Valor inicial (R$)</text>
+    <rect class="campo" x="98" y="978" width="182" height="34" rx="6"/>
+    <text class="texto-campo" x="110" y="1000">Ex.: 1.000,00</text>
+    <text class="rotulo" x="98" y="1034">Aporte mensal (R$)</text>
+    <rect class="campo" x="98" y="1043" width="182" height="34" rx="6"/>
+    <text class="texto-campo" x="110" y="1065">Ex.: 200,00</text>
+    <text class="rotulo" x="98" y="1099">Rendimento mensal (%)</text>
+    <rect class="campo" x="98" y="1108" width="182" height="34" rx="6"/>
+    <text class="texto-campo" x="110" y="1130">Ex.: 0,8</text>
+    <text class="rotulo" x="98" y="1164">Período (meses)</text>
+    <rect class="campo" x="98" y="1173" width="182" height="34" rx="6"/>
+    <text class="texto-campo" x="110" y="1195">Ex.: 12</text>
+    <rect class="acao" x="98" y="1220" width="182" height="38" rx="7"/>
+    <text class="texto-acao" x="127" y="1245">Simular investimento</text>
+    <rect class="caixa" x="318" y="906" width="240" height="365" rx="10"/>
+    <text class="secao" x="338" y="934">Resultado</text>
+    <line class="linha" x1="338" y1="949" x2="538" y2="949"/>
+    <text class="resultado" x="338" y="987">Saldo final</text>
+    <text class="texto-campo" x="338" y="1010">Estimativa do saldo</text>
+    <text class="resultado" x="338" y="1050">Total investido</text>
+    <text class="texto-campo" x="338" y="1073">Valor inicial + aportes</text>
+    <text class="resultado" x="338" y="1113">Rendimento obtido</text>
+    <text class="texto-campo" x="338" y="1136">Saldo final − investido</text>
+  </g>
+
+  <g aria-label="Divisor de despesas">
+    <rect class="painel" x="616" y="790" width="530" height="550" rx="14"/>
+    <text class="numero" x="642" y="829">FERRAMENTA 04</text>
+    <text class="nome-ferramenta" x="642" y="863">Divisor de despesas</text>
+    <line class="linha" x1="642" y1="883" x2="1120" y2="883"/>
+    <rect class="caixa" x="642" y="906" width="218" height="365" rx="10"/>
+    <text class="secao" x="660" y="934">Nova despesa</text>
+    <text class="rotulo" x="660" y="969">Descrição</text>
+    <rect class="campo" x="660" y="978" width="182" height="34" rx="6"/>
+    <text class="texto-campo" x="672" y="1000">Ex.: Mercado</text>
+    <text class="rotulo" x="660" y="1034">Valor (R$)</text>
+    <rect class="campo" x="660" y="1043" width="182" height="34" rx="6"/>
+    <text class="texto-campo" x="672" y="1065">Ex.: 85,00</text>
+    <rect class="acao" x="660" y="1090" width="182" height="38" rx="7"/>
+    <text class="texto-acao" x="692" y="1115">+ Adicionar despesa</text>
+    <text class="rotulo" x="660" y="1153">Número de pessoas</text>
+    <rect class="campo" x="660" y="1162" width="182" height="34" rx="6"/>
+    <text class="texto-campo" x="672" y="1184">Ex.: 3</text>
+    <rect class="acao" x="660" y="1210" width="182" height="40" rx="7"/>
+    <text class="texto-acao" x="709" y="1236">Dividir despesas</text>
+    <rect class="caixa" x="880" y="906" width="240" height="365" rx="10"/>
+    <text class="secao" x="900" y="934">Despesas cadastradas</text>
+    <line class="linha" x1="900" y1="949" x2="1100" y2="949"/>
+    <text class="resultado" x="900" y="982">Mercado · R$ 85</text>
+    <rect class="acao" x="1040" y="990" width="60" height="29" rx="5"/>
+    <text class="texto-acao" x="1048" y="1010">Remover</text>
+    <line class="linha" x1="900" y1="1032" x2="1100" y2="1032"/>
+    <text class="resultado" x="900" y="1064">Transporte · R$ 25</text>
+    <rect class="acao" x="1040" y="1072" width="60" height="29" rx="5"/>
+    <text class="texto-acao" x="1048" y="1092">Remover</text>
+    <line class="linha" x1="900" y1="1121" x2="1100" y2="1121"/>
+    <text class="resultado" x="900" y="1155">Total: R$ 110,00</text>
+    <text class="resultado" x="900" y="1183">Cada pessoa: R$ 36,67</text>
+  </g>
+
+  <text class="nota" x="54" y="1394">Esboço de organização: entradas à esquerda e resultados à direita; a interface final pode variar visualmente.</text>
+  <text class="nota" x="54" y="1420">Projeto Integrador · Programação Web I · Central de Utilidades</text>
+</svg>

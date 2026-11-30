@@ -1,6 +1,8 @@
-﻿// Central de Utilidades — cálculos com formulários e com prompt()/alert().
+// Central de Utilidades: cálculos, validações e atualização da interface.
 
 const moeda = (valor) => valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const despesas = [];
+let proximoIdDespesa = 1;
 
 function mostrarResultado(formulario, mensagem, erro = false) {
   const resultado = document.querySelector(`#painel-${formulario.dataset.formulario} .resultado`);
@@ -21,6 +23,10 @@ function calcularDesconto(preco, percentual) {
   return { economia, precoFinal: preco - economia };
 }
 
+function calcularParcela(total, quantidade) {
+  return total / quantidade;
+}
+
 function simularInvestimento(inicial, aporteMensal, taxaPercentual, meses) {
   let saldo = inicial;
   let totalInvestido = inicial;
@@ -32,17 +38,70 @@ function simularInvestimento(inicial, aporteMensal, taxaPercentual, meses) {
   return { saldoFinal: saldo, totalInvestido, rendimento: saldo - totalInvestido };
 }
 
-function calcularTotalDespesas(formulario) {
+function mostrarErroDespesas(mensagem) {
+  const resumo = document.querySelector('[data-resumo-despesas]');
+  resumo.textContent = mensagem;
+  resumo.classList.add('erro');
+  resumo.classList.remove('vazio');
+}
+
+function atualizarResumoDespesas() {
+  const lista = document.querySelector('[data-lista-despesas]');
+  const resumo = document.querySelector('[data-resumo-despesas]');
+  const saidaTotal = document.querySelector('[data-total-despesas]');
+  const pessoasCampo = document.querySelector('#pessoas');
+  const pessoas = pessoasCampo.valueAsNumber;
   let total = 0;
-  const itens = formulario.querySelectorAll('.linha-despesa');
-  if (itens.length === 0) return null;
-  for (const item of itens) {
-    const nome = item.querySelector('[name="nomeDespesa"]').value.trim();
-    const valor = item.querySelector('[name="valorDespesa"]').valueAsNumber;
-    if (!nome || !Number.isFinite(valor) || valor < 0) return null;
-    total += valor;
+  let indice = 0;
+  if (despesas.length > 0) {
+    do {
+      total += despesas[indice].valor;
+      indice++;
+    } while (indice < despesas.length);
   }
-  return total;
+
+  lista.replaceChildren();
+  for (const despesa of despesas) {
+    const item = document.createElement('li');
+    item.className = 'item-despesa';
+    const descricao = document.createElement('span');
+    descricao.textContent = `${despesa.nome}: ${moeda(despesa.valor)}`;
+    const remover = document.createElement('button');
+    remover.type = 'button';
+    remover.className = 'remover-despesa';
+    remover.dataset.removerDespesa = despesa.id;
+    remover.setAttribute('aria-label', `Remover ${despesa.nome}`);
+    remover.textContent = 'Remover';
+    item.append(descricao, remover);
+    lista.append(item);
+  }
+
+  resumo.classList.remove('erro');
+  resumo.classList.toggle('vazio', despesas.length === 0);
+  resumo.textContent = despesas.length ? `${despesas.length} despesa(s) cadastrada(s).` : 'Adicione uma despesa para começar.';
+  const pessoasValidas = Number.isInteger(pessoas) && pessoas > 0;
+  saidaTotal.innerHTML = `Total: ${moeda(total)}<br>Cada pessoa paga: ${pessoasValidas ? moeda(total / pessoas) : 'Informe uma quantidade válida de pessoas.'}`;
+  saidaTotal.classList.toggle('erro', !pessoasValidas);
+}
+
+function adicionarDespesa() {
+  const nomeCampo = document.querySelector('#nome-despesa');
+  const valorCampo = document.querySelector('#valor-despesa');
+  const nome = nomeCampo.value.trim();
+  const valor = valorCampo.valueAsNumber;
+
+  if (!nome || !Number.isFinite(valor) || valor <= 0) {
+    mostrarErroDespesas('Informe uma descrição e um valor maior que zero para cadastrar a despesa.');
+    if (!nome) nomeCampo.focus();
+    else valorCampo.focus();
+    return;
+  }
+
+  despesas.push({ id: proximoIdDespesa++, nome, valor });
+  nomeCampo.value = '';
+  valorCampo.value = '';
+  nomeCampo.focus();
+  atualizarResumoDespesas();
 }
 
 function executarCalculo(formulario) {
@@ -57,7 +116,7 @@ function executarCalculo(formulario) {
         return;
       }
       const resultado = calcularDesconto(preco, percentual);
-      mensagem = `Preço original: ${moeda(preco)}\nEconomia: ${moeda(resultado.economia)}\nPreço final: ${moeda(resultado.precoFinal)}`;
+      mensagem = `Preço original: ${moeda(preco)}\nDesconto: ${percentual}%\nEconomia: ${moeda(resultado.economia)}\nPreço final: ${moeda(resultado.precoFinal)}`;
       break;
     }
     case 'parcelas': {
@@ -67,7 +126,7 @@ function executarCalculo(formulario) {
         mostrarResultado(formulario, 'Informe um valor válido e um número inteiro de parcelas maior que zero.', true);
         return;
       }
-      mensagem = `Valor total: ${moeda(total)}\n${quantidade} parcela(s) de ${moeda(total / quantidade)}, sem juros.`;
+      mensagem = `Valor total: ${moeda(total)}\n${quantidade} parcela(s) de ${moeda(calcularParcela(total, quantidade))}, sem juros.`;
       break;
     }
     case 'investimento': {
@@ -81,21 +140,6 @@ function executarCalculo(formulario) {
       }
       const resultado = simularInvestimento(inicial, aporte, taxa, meses);
       mensagem = `Saldo final: ${moeda(resultado.saldoFinal)}\nTotal investido: ${moeda(resultado.totalInvestido)}\nRendimento: ${moeda(resultado.rendimento)}`;
-      break;
-    }
-    case 'despesas': {
-      const total = calcularTotalDespesas(formulario);
-      const pessoas = numeroDoCampo(formulario, 'pessoas');
-      if (total === null || pessoas === null || !Number.isInteger(pessoas) || pessoas < 1) {
-        mostrarResultado(formulario, 'Dê nome e valor válido a cada despesa e informe ao menos uma pessoa.', true);
-        return;
-      }
-      const itens = [...formulario.querySelectorAll('.linha-despesa')].map((item) => {
-        const nome = item.querySelector('[name="nomeDespesa"]').value.trim();
-        const valor = item.querySelector('[name="valorDespesa"]').valueAsNumber;
-        return `${nome}: ${moeda(valor)}`;
-      });
-      mensagem = `${itens.join(' · ')}\nTotal: ${moeda(total)}\nCada pessoa paga: ${moeda(total / pessoas)}`;
       break;
     }
     default:
@@ -145,103 +189,26 @@ document.querySelectorAll('[data-abrir]').forEach((botao) => {
   botao.addEventListener('click', () => selecionarFerramenta(botao.dataset.abrir, true));
 });
 
-document.querySelector('[data-adicionar-despesa]').addEventListener('click', (evento) => {
-  const formulario = evento.currentTarget.closest('form');
-  const lista = formulario.querySelector('[data-lista-despesas]');
-  const linha = document.createElement('div');
-  linha.className = 'linha-despesa';
-  linha.innerHTML = '<label>Nome da despesa<input name="nomeDespesa" type="text" placeholder="Ex.: Transporte" required></label><label>Valor (R$)<input name="valorDespesa" type="number" min="0" step="0.01" placeholder="Ex.: 25,00" required></label><button class="remover-despesa" type="button" aria-label="Remover despesa">×</button>';
-  lista.append(linha);
-  formulario.querySelector('.resultado').classList.add('vazio');
-  formulario.querySelector('.resultado').textContent = 'Adicione as despesas e informe o número de pessoas.';
-});
-
+document.querySelector('[data-adicionar-despesa]').addEventListener('click', adicionarDespesa);
 document.querySelector('[data-lista-despesas]').addEventListener('click', (evento) => {
-  if (!evento.target.matches('.remover-despesa')) return;
-  const formulario = evento.target.closest('form');
-  evento.target.closest('.linha-despesa').remove();
-  formulario.querySelector('.resultado').classList.add('vazio');
-  formulario.querySelector('.resultado').textContent = 'Adicione as despesas e informe o número de pessoas.';
+  const botao = evento.target.closest('[data-remover-despesa]');
+  if (!botao) return;
+  const indice = despesas.findIndex((despesa) => despesa.id === botao.dataset.removerDespesa);
+  if (indice !== -1) despesas.splice(indice, 1);
+  atualizarResumoDespesas();
+});
+document.querySelector('#pessoas').addEventListener('input', atualizarResumoDespesas);
+document.querySelector('#nome-despesa').addEventListener('keydown', (evento) => {
+  if (evento.key === 'Enter') {
+    evento.preventDefault();
+    document.querySelector('#valor-despesa').focus();
+  }
+});
+document.querySelector('#valor-despesa').addEventListener('keydown', (evento) => {
+  if (evento.key === 'Enter') {
+    evento.preventDefault();
+    adicionarDespesa();
+  }
 });
 
-function pedirNumero(mensagem) {
-  const resposta = prompt(mensagem);
-  if (resposta === null) return null;
-  const texto = resposta.trim().replace(',', '.');
-  if (!texto || !Number.isFinite(Number(texto))) {
-    alert('Digite um número válido.');
-    return NaN;
-  }
-  return Number(texto);
-}
-
-function executarPrompt(nome) {
-  switch (nome) {
-    case 'desconto': {
-      const preco = pedirNumero('Preço original do produto (R$):');
-      if (preco === null || Number.isNaN(preco)) return;
-      const percentual = pedirNumero('Percentual de desconto (%):');
-      if (percentual === null || Number.isNaN(percentual)) return;
-      if (preco < 0 || percentual < 0 || percentual > 100) return alert('Informe um preço não negativo e um desconto entre 0% e 100%.');
-      const resultado = calcularDesconto(preco, percentual);
-      alert(`Preço original: ${moeda(preco)}\nDesconto: ${percentual}%\nEconomia: ${moeda(resultado.economia)}\nPreço final: ${moeda(resultado.precoFinal)}`);
-      break;
-    }
-    case 'parcelas': {
-      const total = pedirNumero('Valor total da compra (R$):');
-      if (total === null || Number.isNaN(total)) return;
-      const quantidade = pedirNumero('Quantidade de parcelas:');
-      if (quantidade === null || Number.isNaN(quantidade)) return;
-      if (total < 0 || !Number.isInteger(quantidade) || quantidade < 1) return alert('Informe um total não negativo e uma quantidade inteira de parcelas maior que zero.');
-      alert(`Valor total: ${moeda(total)}\n${quantidade} parcela(s) de ${moeda(total / quantidade)}, sem juros.`);
-      break;
-    }
-    case 'investimento': {
-      const inicial = pedirNumero('Valor inicial do investimento (R$):');
-      if (inicial === null || Number.isNaN(inicial)) return;
-      const aporte = pedirNumero('Aporte mensal (R$):');
-      if (aporte === null || Number.isNaN(aporte)) return;
-      const taxa = pedirNumero('Rendimento mensal (%):');
-      if (taxa === null || Number.isNaN(taxa)) return;
-      const meses = pedirNumero('Período do investimento (meses):');
-      if (meses === null || Number.isNaN(meses)) return;
-      if ([inicial, aporte, taxa].some((valor) => valor < 0) || !Number.isInteger(meses) || meses < 1) return alert('Use valores não negativos e um período inteiro de pelo menos um mês.');
-      const resultado = simularInvestimento(inicial, aporte, taxa, meses);
-      alert(`Saldo final: ${moeda(resultado.saldoFinal)}\nTotal investido: ${moeda(resultado.totalInvestido)}\nRendimento: ${moeda(resultado.rendimento)}`);
-      break;
-    }
-    case 'despesas': {
-      let total = 0;
-      let valor = 0;
-      const despesas = [];
-      do {
-        const nomeDespesa = prompt('Nome da despesa (digite 0 no valor para encerrar):');
-        if (nomeDespesa === null) return;
-        valor = pedirNumero(`Valor de "${nomeDespesa || 'despesa'}" (R$), ou 0 para encerrar:`);
-        if (valor === null || Number.isNaN(valor)) return;
-        if (valor < 0) {
-          alert('A despesa não pode ser negativa.');
-        } else if (valor > 0 && !nomeDespesa.trim()) {
-          alert('Digite um nome para a despesa.');
-        } else if (valor > 0) {
-          despesas.push(`${nomeDespesa.trim()}: ${moeda(valor)}`);
-          total += valor;
-        }
-      } while (valor !== 0);
-      const pessoas = pedirNumero('Quantas pessoas vão dividir as despesas?');
-      if (pessoas === null || Number.isNaN(pessoas)) return;
-      if (!Number.isInteger(pessoas) || pessoas < 1) return alert('Informe uma quantidade inteira de pessoas maior que zero.');
-      alert(`${despesas.join('\n') || 'Nenhuma despesa informada.'}\nTotal: ${moeda(total)}\nCada pessoa paga: ${moeda(total / pessoas)}`);
-      break;
-    }
-    default:
-      alert('Escolha uma ferramenta válida.');
-  }
-}
-
-document.querySelector('#modo-prompt').addEventListener('click', () => {
-  const escolha = prompt('Central de Utilidades\n\n1 - Calculadora de descontos\n2 - Calculadora de parcelas\n3 - Simulador de investimentos\n4 - Divisor de despesas\n\nDigite o número da ferramenta:');
-  if (escolha === null) return;
-  const ferramentas = { '1': 'desconto', '2': 'parcelas', '3': 'investimento', '4': 'despesas' };
-  executarPrompt(ferramentas[escolha.trim()]);
-});
+atualizarResumoDespesas();

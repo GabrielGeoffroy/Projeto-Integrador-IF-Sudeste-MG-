@@ -11,9 +11,9 @@ Projeto Integrador desenvolvido para a disciplina **Programação Web I**, do cu
 - **Calculadora de descontos:** informa a economia e o preço final de um produto.
 - **Calculadora de parcelas:** divide o valor de uma compra em parcelas sem juros.
 - **Simulador de investimentos:** estima o saldo final, o total investido e o rendimento, usando aportes ao fim de cada mês.
-- **Divisor de despesas:** soma despesas identificadas e calcula quanto cada pessoa deve pagar.
+- **Divisor de despesas:** cadastra despesas como objetos, permite removê-las e atualiza o total e o valor por pessoa em tempo real.
 
-As ferramentas podem ser usadas pelos formulários da página ou pelo modo **Prompt/Alert**.
+As quatro ferramentas funcionam pelos formulários da página. Os resultados e mensagens de validação aparecem diretamente na interface.
 
 ## Tecnologias
 

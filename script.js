@@ -2,7 +2,6 @@
 
 const moeda = (valor) => valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const despesas = [];
-let proximoIdDespesa = 1;
 
 function mostrarResultado(formulario, mensagem, erro = false) {
   const resultado = document.querySelector(`#painel-${formulario.dataset.formulario} .resultado`);
@@ -69,9 +68,13 @@ function atualizarResumoDespesas() {
     const remover = document.createElement('button');
     remover.type = 'button';
     remover.className = 'remover-despesa';
-    remover.dataset.removerDespesa = despesa.id;
     remover.setAttribute('aria-label', `Remover ${despesa.nome}`);
     remover.textContent = 'Remover';
+    remover.addEventListener('click', () => {
+      const indiceDespesa = despesas.indexOf(despesa);
+      if (indiceDespesa !== -1) despesas.splice(indiceDespesa, 1);
+      atualizarResumoDespesas();
+    });
     item.append(descricao, remover);
     lista.append(item);
   }
@@ -97,7 +100,7 @@ function adicionarDespesa() {
     return;
   }
 
-  despesas.push({ id: proximoIdDespesa++, nome, valor });
+  despesas.push({ nome, valor });
   nomeCampo.value = '';
   valorCampo.value = '';
   nomeCampo.focus();
@@ -190,13 +193,7 @@ document.querySelectorAll('[data-abrir]').forEach((botao) => {
 });
 
 document.querySelector('[data-adicionar-despesa]').addEventListener('click', adicionarDespesa);
-document.querySelector('[data-lista-despesas]').addEventListener('click', (evento) => {
-  const botao = evento.target.closest('[data-remover-despesa]');
-  if (!botao) return;
-  const indice = despesas.findIndex((despesa) => despesa.id === Number(botao.dataset.removerDespesa));
-  if (indice !== -1) despesas.splice(indice, 1);
-  atualizarResumoDespesas();
-});
+document.querySelector('[data-calcular-despesas]').addEventListener('click', atualizarResumoDespesas);
 document.querySelector('#pessoas').addEventListener('input', atualizarResumoDespesas);
 document.querySelector('#nome-despesa').addEventListener('keydown', (evento) => {
   if (evento.key === 'Enter') {

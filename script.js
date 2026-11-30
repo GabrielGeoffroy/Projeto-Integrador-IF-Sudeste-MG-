@@ -193,7 +193,7 @@ document.querySelector('[data-adicionar-despesa]').addEventListener('click', adi
 document.querySelector('[data-lista-despesas]').addEventListener('click', (evento) => {
   const botao = evento.target.closest('[data-remover-despesa]');
   if (!botao) return;
-  const indice = despesas.findIndex((despesa) => despesa.id === botao.dataset.removerDespesa);
+  const indice = despesas.findIndex((despesa) => despesa.id === Number(botao.dataset.removerDespesa));
   if (indice !== -1) despesas.splice(indice, 1);
   atualizarResumoDespesas();
 });
